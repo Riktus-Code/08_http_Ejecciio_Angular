@@ -1,0 +1,5 @@
+@if (!authService.isLoggedIn()) {
+  <button class="btn btn-light btn-sm fw-semibold px-3" (click)="login()">Entrar</button>
+} @else {
+  <button class="btn btn-outline-light btn-sm fw-semibold px-3" (click)="logout()">Salir</button>
+}

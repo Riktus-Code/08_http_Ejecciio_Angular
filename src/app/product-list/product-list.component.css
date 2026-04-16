@@ -1,0 +1,32 @@
+.section-title {
+  color: #123a63;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.section-subtitle {
+  color: #637a91;
+  margin: 0;
+}
+
+.pill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.pill {
+  background: linear-gradient(180deg, #f8fbff 0%, #edf4fb 100%);
+  border: 1px solid #d5e3f1;
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  color: #17395c;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.pill:hover {
+  transform: translateY(-1px);
+  border-color: #b5cae0;
+  box-shadow: 0 8px 20px rgba(20, 63, 106, 0.12);
+}

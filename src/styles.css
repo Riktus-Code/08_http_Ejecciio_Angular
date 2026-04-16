@@ -1,0 +1,40 @@
+@import url('https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css');
+
+:root {
+  --bank-navy: #123a63;
+  --bank-blue: #1f5d99;
+  --bank-ice: #f3f8fd;
+  --bank-border: #d6e2ef;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #1d2b39;
+  background:
+    radial-gradient(circle at 0 0, #e3edf8 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, #dbe8f6 0%, transparent 45%),
+    #eef4fb;
+}
+
+.copyright {
+  color: #4c6074;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1.25rem 1rem 2rem;
+}
+
+input.valid,
+select.valid {
+  border-color: #198754;
+}
+
+input.invalid,
+select.invalid {
+  border-color: #dc3545;
+}

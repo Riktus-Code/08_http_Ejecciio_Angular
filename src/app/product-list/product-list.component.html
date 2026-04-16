@@ -1,0 +1,27 @@
+@let products = (products$ | async)!;
+
+@if (products) {
+  <h2 class="section-title mb-2">Productos</h2>
+  <p class="section-subtitle mb-3">Catalogo activo: {{products.length}} productos</p>
+}
+
+<ul class="pill-group list-unstyled mb-4">
+  @for (product of products | sort; track product.id) {
+    <li class="pill" (click)="selectedProduct = product" role="button">
+      <div>
+        <small class="d-block text-muted text-uppercase">{{ product.category }}</small>
+        <span class="fw-semibold">{{product.title}}</span>
+      </div>
+    </li>
+  } @empty {
+    <p class="text-muted">No products found!</p>
+  }
+</ul>
+
+<app-product-detail
+  [id]="selectedProduct?.id"
+  (added)="onAdded()"
+  (deleted)="selectedProduct = undefined"
+></app-product-detail>
+
+<app-product-create></app-product-create>

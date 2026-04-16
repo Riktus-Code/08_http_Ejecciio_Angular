@@ -1,0 +1,46 @@
+:host {
+  display: block;
+}
+
+.bank-header {
+  background: linear-gradient(135deg, #0f3358 0%, #1b4f83 100%);
+  color: #f7fbff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.bank-kicker {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+.bank-title {
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 650;
+}
+
+.main {
+  width: 100%;
+}
+
+.content {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: start;
+}
+
+.bank-card {
+  background: #ffffff;
+  border: 1px solid var(--bank-border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 10px 35px rgba(23, 57, 92, 0.08);
+}
+
+@media (max-width: 992px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+}

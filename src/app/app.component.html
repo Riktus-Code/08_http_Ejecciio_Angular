@@ -1,0 +1,23 @@
+<header class="bank-header shadow-sm">
+  <div class="container py-3 d-flex flex-wrap gap-3 justify-content-between align-items-center">
+    <div>
+      <p class="bank-kicker mb-1">Banca digital</p>
+      <h1 class="bank-title mb-0">{{ settings.title }}</h1>
+    </div>
+    <app-auth></app-auth>
+  </div>
+</header>
+
+<main class="main py-4 py-md-5">
+  <div class="container content">
+    <section class="bank-card">
+      <app-product-list></app-product-list>
+    </section>
+    <section class="bank-card">
+      <app-cart></app-cart>
+    </section>
+  </div>
+</main>
+
+<footer appCopyright> - v{{ settings.version }}</footer>
+<router-outlet />

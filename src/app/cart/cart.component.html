@@ -1,0 +1,76 @@
+<!-- Barra de acciones: seleccion de usuario, busqueda y creacion de cart. -->
+<section class="cart-toolbar">
+  <h2 class="h4 mb-0 text-primary-emphasis">Carts por usuario</h2>
+
+  <label class="fw-semibold" for="userId">User ID:</label>
+  <input
+    class="form-control form-control-sm user-input"
+    id="userId"
+    type="number"
+    min="1"
+    [ngModel]="userId()"
+    (ngModelChange)="userId.set($event)"
+  />
+
+  <button class="btn btn-outline-primary btn-sm" type="button" (click)="loadUserCarts()">Buscar carts</button>
+  <button class="btn btn-primary btn-sm" type="button" (click)="createNewCart()">Crear cart</button>
+</section>
+
+@if (errorMessage()) {
+  <p class="error alert alert-danger py-2 px-3 mt-2 mb-3">{{ errorMessage() }}</p>
+}
+
+<!-- Layout en dos paneles: listado de carts y detalle del cart seleccionado. -->
+<section class="cart-layout">
+  <article class="cart-panel">
+    <h3 class="h5 mb-3">Listado de carts</h3>
+
+    @let cartList = carts();
+
+    @if (cartList?.length) {
+      <ul class="list-unstyled mb-0">
+        @for (cart of cartList; track cart.id) {
+          <li>
+            <div>
+              <strong>Cart #{{ cart.id }}</strong>
+              <span> - {{ cart.date | date: 'shortDate' }}</span>
+              <span> - {{ cart.products.length }} productos</span>
+            </div>
+            <button class="btn btn-sm btn-outline-secondary mt-2" type="button" (click)="openCartDetail(cart.id)">
+              Cargar detalle
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p>No hay carts para este usuario o aun no has buscado.</p>
+    }
+  </article>
+
+  <article class="cart-panel">
+    <h3 class="h5 mb-3">Detalle del cart</h3>
+
+    <!-- Estado de carga mientras se ejecuta la bateria de peticiones de detalle. -->
+    @if (loadingDetail()) {
+      <p>Cargando detalle de productos...</p>
+    }
+
+    @if (selectedCartDetail(); as detail) {
+      <p><strong>Cart #{{ detail.id }}</strong> (Usuario {{ detail.userId }})</p>
+      <ul class="list-unstyled mb-0">
+        @for (item of detail.items; track item.productId) {
+          <li>
+            <div><strong>{{ item.product.title }}</strong></div>
+            <div>Cantidad: {{ item.quantity }}</div>
+            <div>Precio: {{ item.product.price }} EUR</div>
+            @if (item.product.description) {
+              <div>{{ item.product.description }}</div>
+            }
+          </li>
+        }
+      </ul>
+    } @else {
+      <p>Selecciona un cart para ver su detalle completo.</p>
+    }
+  </article>
+</section>

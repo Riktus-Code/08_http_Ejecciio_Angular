@@ -1,0 +1,27 @@
+<section class="card border-0 shadow-sm product-create">
+  <div class="card-body p-3">
+    <h3 class="h5 mb-3">Alta de producto</h3>
+    <div class="mb-2">
+      <label class="form-label" for="title">Titulo</label>
+      <input class="form-control" id="title" #title />
+    </div>
+    <div class="mb-2">
+      <label class="form-label" for="price">Precio</label>
+      <input class="form-control" id="price" #price type="number" />
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="category">Categoria</label>
+      <select class="form-select" id="category" #category>
+        <option>Select a category</option>
+        <option value="electronics">Electronics</option>
+        <option value="jewelery">Jewelery</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div>
+      <button class="btn btn-primary" (click)="createProduct(title.value, price.value, category.value)">
+        Crear producto
+      </button>
+    </div>
+  </div>
+</section>
